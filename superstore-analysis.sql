@@ -53,6 +53,22 @@ select
 	from subcat_sales 
 	order by running_sales asc;
 
+with yearly_sales as (
+select 
+	EXTRACT(year from TO_DATE("Order Date", 'DD-MM-YYYY')) as order_year,
+	SUM("Sales") as total_sales
+	from superstore s 
+	group by order_year
+	order by order_year
+)
+select
+	order_year,
+	total_sales,
+	LAG(total_sales) over (order by order_year) as prev_year_sales,
+	total_sales-LAG(total_sales) over (order by order_year) as yoy_diff,
+	round((((total_sales-lag(total_sales) over (order by order_year))/lag(total_sales) over (order by order_year))*100)::numeric,2) as yoy_growth_pct
+	from yearly_sales
+	
 	
 	
 	
