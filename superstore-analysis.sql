@@ -69,6 +69,26 @@ select
 	round((((total_sales-lag(total_sales) over (order by order_year))/lag(total_sales) over (order by order_year))*100)::numeric,2) as yoy_growth_pct
 	from yearly_sales
 	
+with category_summary as (
+select
+	"Sub-Category",
+	SUM("Sales") as total_sales,
+	SUM("Profit") as total_profit
+	from superstore s
+	group by "Sub-Category"
+)
+select
+	"Sub-Category",
+	Round(total_sales::numeric,2) as total_sales,
+	Round(total_profit::numeric,2) as total_profit,
+	Rank() over (order by total_sales desc) as sales_rank,
+	rank() over (order by total_profit desc) as profit_rank
+	from category_summary
+	order by profit_rank asc
+	
+	
+	
+
 	
 	
 	
