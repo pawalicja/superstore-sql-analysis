@@ -86,8 +86,49 @@ select
 	from category_summary
 	order by profit_rank asc
 	
+with subcat_stats as (
+select "Sub-Category",
+	round(sum("Sales")::numeric, 2) as total_sales,
+	round(sum("Profit")::numeric,2) as total_profit,
+	round(((sum("Profit") / nullif(sum("Sales"),0))*100)::numeric,2) as profit_margin_pct,
+	round((avg("Discount")*100)::numeric,2) as avg_pct_discount
+	from superstore s
+	group by "Sub-Category"
+)
+select
+	"Sub-Category",
+	total_sales,
+	total_profit,
+	profit_margin_pct,
+	avg_pct_discount
+	from subcat_stats
+	order by profit_margin_pct asc;
+
+CREATE TABLE category_targets (
+    "Category" VARCHAR(50) PRIMARY KEY,
+    target_margin_pct NUMERIC(5,2)
+);
+
+INSERT INTO category_targets ("Category", target_margin_pct)
+VALUES
+    ('Furniture', 10.00),
+    ('Office Supplies', 15.00),
+    ('Technology', 20.00);
 	
-	
+select * 
+from category_targets;
+
+select 
+	s."Category",
+	sum(s."Sales") as total_sales,
+	sum(s."Profit") as total_profit,
+	sum(s."Profit")/nullif(sum(s."Sales"),0)*100 as actual_margin_pct,
+	ct.target_margin_pct,
+	(sum(s."Profit")/nullif(sum(s."Sales"),0)*100)-ct.target_margin_pct as margin_diff_pct
+	from superstore s
+	join category_targets ct on s."Category" =ct."Category"
+	group by s."Category", ct.target_margin_pct
+	order by margin_diff_pct asc;
 
 	
 	
