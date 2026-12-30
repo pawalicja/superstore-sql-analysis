@@ -1,13 +1,15 @@
 Analiza danych sprzedażowych i rentowności zbioru danych **Superstore** wykonana w **PostgreSQL** (DBeaver). Celem projektu było zidentyfikowanie najbardziej i najmniej dochodowych kategorii oraz podkategorii, ocena wpływu rabatów na marżę oraz porównanie rzeczywistych wyników z założonymi celami marżowymi.
 
 ## Wykorzystane narzędzia i umiejętności
-- **Baza danych:** PostgreSQL (`analytics_db`)
+- **Baza danych:** PostgreSQL (`analytics_db`) uruchamiana w Dockerze
 - **Klient SQL:** DBeaver
 - **Kontrola wersji:** Git / GitHub
 - **Zagadnienia SQL:** agregacje (`SUM`, `AVG`), `GROUP BY`, `ORDER BY`, `CTE` (`WITH`), funkcje okna (`RANK()`, `LAG()`, analiza YoY), `JOIN`, bezpieczne dzielenie (`NULLIF`), rzutowanie typów (`::numeric`, `ROUND`)
+- **Wizualizacja i modelowanie:** Power BI Desktop (Power Query, relacje, miary DAX)
 
 ## Struktura repozytorium
 - `superstore-analysis.sql` – zbiór zapytań analitycznych (rentowność, marże i rabaty po podkategoriach, porównanie kategorii z tabelą celów `category_targets`).
+- `dashboard.png` - zrzut ekranu z interaktywnego dashboardu Power BI
 
 ## Kluczowe wnioski biznesowe
 1. **Wysoka sprzedaż nie gwarantuje zysku (analiza podkategorii):**
@@ -19,6 +21,8 @@ Analiza danych sprzedażowych i rentowności zbioru danych **Superstore** wykona
    - **Technology** generuje największą sprzedaż (`836 155,44`) oraz zysk (`145 454,97`, marża ok. `17,39%`), przy celu `20%`.
    - **Office Supplies** osiąga sprzedaż `719 048,25` i zysk `122 490,79` (marża ok. `17,04%`), przekraczając założony cel `15%`.
 
+## Power BI Dashboard
+![Superstore Power BI Dashboard](dashboard.png)
+
 ## Kolejne kroki
-- Rozbudowa projektu o wizualizację wyników i dashboard KPI w **Power BI**.
 - Dodatkowa analiza eksploracyjna w **Pythonie** (`pandas`).
